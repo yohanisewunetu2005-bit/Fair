@@ -1,0 +1,13 @@
+{
+  "name": "Hospital Fair Duty Roster Generator",
+  "short_name": "FairDutyRoster",
+  "description": "Offline Hospital Fair Duty Roster Generator with Ethiopian & Gregorian Calendars and Editable Excel Export",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1B365D",
+  "theme_color": "#1B365D",
+  "icons": [
+    { "src": "app_icon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "app_icon_512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

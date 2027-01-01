@@ -1,0 +1,27 @@
+{
+  "app": "Hospital Fair Duty Roster Generator",
+  "version": "2.0.0",
+  "developer": "Dr. Yohanis Ewunetu",
+  "hospitalName": "My Hospital / Department",
+  "rosterKey": "GC-2027-01",
+  "categories": [
+    "Resident"
+  ],
+  "staff": [],
+  "requirements": [
+    {
+      "id": "w_1",
+      "department": "Main Department",
+      "location": "Duty Place 1",
+      "shift": "Night",
+      "duration_hours": 14,
+      "active": true,
+      "counts": {
+        "Resident": 1
+      }
+    }
+  ],
+  "leaves": [],
+  "history": [],
+  "roster": []
+}

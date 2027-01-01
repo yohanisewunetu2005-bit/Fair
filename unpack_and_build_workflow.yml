@@ -1,0 +1,54 @@
+# Paste this into GitHub via: Add file -> Create new file -> type: .github/workflows/build.yml
+# Automatically unpacks Hospital-Duty-Roster-Flutter-Source.zip and compiles Android APK + Windows Installer!
+name: Unpack Flutter & Build APK + Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Flutter Source
+        run: |
+          mkdir -p flutter_app
+          unzip -o Hospital-Duty-Roster-Flutter-Source.zip -d flutter_app
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+      - working-directory: flutter_app
+        run: |
+          flutter pub get
+          flutter test
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HospitalFairDutyRoster-Android-APK
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
+
+  build-windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Flutter Source
+        shell: pwsh
+        run: Expand-Archive -Force Hospital-Duty-Roster-Flutter-Source.zip -DestinationPath flutter_app
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+      - working-directory: flutter_app
+        shell: pwsh
+        run: |
+          flutter create --platforms=windows .
+          flutter pub get
+          flutter build windows --release
+          iscc windows/installer/setup.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HospitalFairDutyRoster-Windows-Installer
+          path: flutter_app/Output/HospitalFairDutyRoster_Setup_v1.0.exe
